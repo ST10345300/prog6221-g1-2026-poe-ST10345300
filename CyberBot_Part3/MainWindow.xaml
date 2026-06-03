@@ -1,0 +1,350 @@
+<Window x:Class="CyberBot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CyberSecurity Awareness Bot — POE" Height="760" Width="1040"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0E1A">
+
+    <Window.Resources>
+        <!-- Primary button -->
+        <Style x:Key="CyberButton" TargetType="Button">
+            <Setter Property="Background" Value="#00D4FF"/>
+            <Setter Property="Foreground" Value="#0A0E1A"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#00FFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Input textbox -->
+        <Style x:Key="CyberInput" TargetType="TextBox">
+            <Setter Property="Background" Value="#111827"/>
+            <Setter Property="Foreground" Value="#00D4FF"/>
+            <Setter Property="CaretBrush" Value="#00D4FF"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="#00D4FF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+
+        <!-- Tab styling -->
+        <Style TargetType="TabItem">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#8899AA"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border Name="Bd" Background="#0D1221" BorderBrush="#1E3A5F"
+                                BorderThickness="0,0,0,2" Padding="16,10" Margin="0,0,2,0">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#00D4FF"/>
+                                <Setter Property="Foreground" Value="#00D4FF"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#111827"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="#00FFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#4A6FA5"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ════════════ LEFT SIDEBAR ════════════ -->
+        <Border Grid.Column="0" Background="#0D1221" BorderBrush="#1E3A5F" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="16">
+
+                <TextBlock FontFamily="Consolas" FontSize="9" Foreground="#00D4FF"
+                           TextWrapping="Wrap" Margin="0,8,0,12" LineHeight="13">
+<![CDATA[ ██████╗██╗   ██╗██████╗ ███████╗██████╗
+██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗
+██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝
+██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗
+╚██████╗   ██║   ██████╔╝███████╗██║  ██║
+ ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝
+     B O T   v3.0  (POE)]]>
+                </TextBlock>
+
+                <Separator Background="#1E3A5F" Margin="0,4,0,12"/>
+
+                <TextBlock Text="● SYSTEM ONLINE" Foreground="#00FF88"
+                           FontFamily="Consolas" FontSize="11" Margin="0,0,0,4"/>
+                <TextBlock x:Name="txtUserLabel" Text="User: Guest"
+                           Foreground="#8899AA" FontFamily="Consolas" FontSize="11" Margin="0,0,0,4"/>
+                <TextBlock x:Name="txtDbStatus" Text="DB: checking..." TextWrapping="Wrap"
+                           Foreground="#FFAA44" FontFamily="Consolas" FontSize="10" Margin="0,0,0,14"/>
+
+                <TextBlock Text="QUICK TOPICS" Style="{StaticResource SectionLabel}"/>
+                <Button Style="{StaticResource CyberButton}" Content="🔐 Passwords"
+                        Margin="0,3" Click="QuickTopic_Click" Tag="password"/>
+                <Button Style="{StaticResource CyberButton}" Content="🎣 Phishing"
+                        Margin="0,3" Click="QuickTopic_Click" Tag="phishing"/>
+                <Button Style="{StaticResource CyberButton}" Content="🛡️ Privacy"
+                        Margin="0,3" Click="QuickTopic_Click" Tag="privacy"/>
+                <Button Style="{StaticResource CyberButton}" Content="🌐 Safe Browsing"
+                        Margin="0,3" Click="QuickTopic_Click" Tag="browsing"/>
+                <Button Style="{StaticResource CyberButton}" Content="🦠 Malware"
+                        Margin="0,3" Click="QuickTopic_Click" Tag="malware"/>
+
+                <Separator Background="#1E3A5F" Margin="0,12"/>
+
+                <Button Style="{StaticResource CyberButton}" Content="🔊 Play Greeting"
+                        Margin="0,3" Click="BtnPlayGreeting_Click"/>
+                <Button Style="{StaticResource CyberButton}" Content="🗑️ Clear Chat"
+                        Margin="0,3" Click="BtnClear_Click" Background="#FF4466"/>
+
+                <Separator Background="#1E3A5F" Margin="0,12"/>
+
+                <TextBlock Text="MOOD DETECTOR" Style="{StaticResource SectionLabel}"/>
+                <Border Background="#111827" CornerRadius="4" Padding="8,6">
+                    <TextBlock x:Name="txtMood" Text="😐 Neutral"
+                               Foreground="#00D4FF" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+                </Border>
+
+                <TextBlock Text="MEMORY" Style="{StaticResource SectionLabel}" Margin="0,12,0,6"/>
+                <Border Background="#111827" CornerRadius="4" Padding="8,6" MinHeight="60">
+                    <TextBlock x:Name="txtMemory" Text="No info stored yet."
+                               Foreground="#8899AA" FontFamily="Consolas" FontSize="10" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- ════════════ RIGHT: TABS ════════════ -->
+        <TabControl Grid.Column="1" x:Name="mainTabs" Background="#0A0E1A" BorderThickness="0" Padding="0">
+
+            <!-- ───── CHAT TAB ───── -->
+            <TabItem x:Name="tabChat" Header="💬 Chat">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#0D1221" Padding="16,12"
+                            BorderBrush="#1E3A5F" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚡ CYBERSECURITY AWARENESS ASSISTANT"
+                                       Foreground="#00D4FF" FontFamily="Consolas"
+                                       FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="txtTyping" Text="" Foreground="#00FF88"
+                                       FontFamily="Consolas" FontSize="12" Margin="16,0,0,0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="1" x:Name="chatScroll"
+                                  VerticalScrollBarVisibility="Auto" Background="#0A0E1A">
+                        <StackPanel x:Name="chatPanel" Margin="16,12"/>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="2" Background="#0D1221" Padding="12"
+                            BorderBrush="#1E3A5F" BorderThickness="0,1,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="txtInput" Grid.Column="0"
+                                     Style="{StaticResource CyberInput}"
+                                     KeyDown="TxtInput_KeyDown" Margin="0,0,8,0" Height="36"
+                                     VerticalContentAlignment="Center"
+                                     ToolTip="Try: 'add a task to enable 2FA', 'start the quiz', 'show activity log'"/>
+                            <Button Grid.Column="1" Content="SEND ➤"
+                                    Style="{StaticResource CyberButton}" Click="BtnSend_Click" Height="36"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ───── TASKS TAB ───── -->
+            <TabItem x:Name="tabTasks" Header="✅ Tasks">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="TASK ASSISTANT — cybersecurity to-do list (stored in MySQL)"
+                               Foreground="#00D4FF" FontFamily="Consolas" FontSize="14"
+                               FontWeight="Bold" Margin="0,0,0,12"/>
+
+                    <!-- Add-task form -->
+                    <Border Grid.Row="1" Background="#0D1221" CornerRadius="6" Padding="14" Margin="0,0,0,12"
+                            BorderBrush="#1E3A5F" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Title" Style="{StaticResource SectionLabel}"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Description" Style="{StaticResource SectionLabel}"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Reminder date" Style="{StaticResource SectionLabel}" Margin="8,0,0,6"/>
+
+                            <TextBox Grid.Row="1" Grid.Column="0" x:Name="txtTaskTitle"
+                                     Style="{StaticResource CyberInput}" Height="32" Margin="0,0,8,0"
+                                     VerticalContentAlignment="Center"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtTaskDesc"
+                                     Style="{StaticResource CyberInput}" Height="32" Margin="0,0,8,0"
+                                     VerticalContentAlignment="Center"/>
+                            <DatePicker Grid.Row="1" Grid.Column="2" x:Name="dpReminder"
+                                        Height="32" Width="130" Margin="0,0,8,0" VerticalContentAlignment="Center"/>
+                            <Button Grid.Row="1" Grid.Column="3" Content="➕ Add Task"
+                                    Style="{StaticResource CyberButton}" Height="32" Click="BtnAddTask_Click"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Task list -->
+                    <DataGrid Grid.Row="2" x:Name="dgTasks" AutoGenerateColumns="False"
+                              IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column"
+                              Background="#111827" Foreground="#CCE6FF" BorderBrush="#1E3A5F"
+                              RowBackground="#111827" AlternatingRowBackground="#0D1221"
+                              GridLinesVisibility="Horizontal" FontFamily="Consolas" FontSize="12"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding Id}" Width="40"/>
+                            <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="180"/>
+                            <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
+                            <DataGridTextColumn Header="Reminder" Binding="{Binding ReminderText}" Width="190"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Manage buttons -->
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Content="✔ Mark Complete" Style="{StaticResource CyberButton}"
+                                Margin="0,0,8,0" Click="BtnComplete_Click"/>
+                        <Button Content="🗑️ Delete" Style="{StaticResource CyberButton}"
+                                Background="#FF4466" Margin="0,0,8,0" Click="BtnDelete_Click"/>
+                        <Button Content="🔄 Refresh" Style="{StaticResource CyberButton}"
+                                Background="#00FF88" Click="BtnRefreshTasks_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- ───── QUIZ TAB ───── -->
+            <TabItem x:Name="tabQuiz" Header="🎮 Quiz">
+                <Grid Margin="24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="🎮 CYBERSECURITY MINI-GAME"
+                                   Foreground="#00D4FF" FontFamily="Consolas" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock x:Name="txtQuizProgress" Text="" Foreground="#8899AA"
+                                   FontFamily="Consolas" FontSize="13" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtQuizScore" Text="" Foreground="#00FF88"
+                                   FontFamily="Consolas" FontSize="13" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Background="#0D1221" CornerRadius="6" Padding="16"
+                            BorderBrush="#1E3A5F" BorderThickness="1" Margin="0,0,0,12">
+                        <TextBlock x:Name="txtQuestion"
+                                   Text="Click 'Start Quiz' to begin. 12 questions on phishing, passwords, safe browsing and more!"
+                                   Foreground="#CCE6FF" FontFamily="Consolas" FontSize="15" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <StackPanel Grid.Row="2" x:Name="quizOptionsPanel" Margin="0,0,0,12"/>
+
+                    <Border Grid.Row="3" x:Name="quizFeedbackBorder" Background="#111827" CornerRadius="6"
+                            Padding="14" BorderBrush="#1E3A5F" BorderThickness="1" Visibility="Collapsed"
+                            VerticalAlignment="Top">
+                        <TextBlock x:Name="txtQuizFeedback" Text="" Foreground="#FFD166"
+                                   FontFamily="Consolas" FontSize="13" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+                        <Button x:Name="btnStartQuiz" Content="▶ Start Quiz" Style="{StaticResource CyberButton}"
+                                Margin="0,0,8,0" Click="BtnStartQuiz_Click"/>
+                        <Button x:Name="btnSubmitAnswer" Content="Submit Answer" Style="{StaticResource CyberButton}"
+                                Margin="0,0,8,0" Click="BtnSubmitAnswer_Click" IsEnabled="False"/>
+                        <Button x:Name="btnNextQuestion" Content="Next ➤" Style="{StaticResource CyberButton}"
+                                Background="#00FF88" Click="BtnNextQuestion_Click" IsEnabled="False"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- ───── ACTIVITY LOG TAB ───── -->
+            <TabItem x:Name="tabActivity" Header="📜 Activity Log">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="📜 ACTIVITY LOG — recent actions (newest first)"
+                               Foreground="#00D4FF" FontFamily="Consolas" FontSize="14"
+                               FontWeight="Bold" Margin="0,0,0,12"/>
+
+                    <ListBox Grid.Row="1" x:Name="lstActivity" Background="#111827" BorderBrush="#1E3A5F"
+                             Foreground="#CCE6FF" FontFamily="Consolas" FontSize="12"/>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="btnShowMore" Content="⬇ Show more (full history)"
+                                Style="{StaticResource CyberButton}" Margin="0,0,8,0" Click="BtnShowMore_Click"/>
+                        <Button Content="🔄 Refresh Log" Style="{StaticResource CyberButton}"
+                                Background="#00FF88" Click="BtnRefreshLog_Click"/>
+                        <TextBlock x:Name="txtLogCount" Text="" Foreground="#8899AA"
+                                   FontFamily="Consolas" FontSize="11" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
