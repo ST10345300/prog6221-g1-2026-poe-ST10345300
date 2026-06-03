@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>CyberBot</AssemblyName>
+    <RootNamespace>CyberBot</RootNamespace>
+  </PropertyGroup>
+
+  <!-- MySQL database driver for the Task Assistant (Part 3) -->
+  <ItemGroup>
+    <PackageReference Include="MySqlConnector" Version="2.3.7" />
+  </ItemGroup>
+
+  <!-- Copy the voice greeting to the output directory so it plays at runtime -->
+  <ItemGroup>
+    <Content Include="Resources\greeting.wav" Condition="Exists('Resources\greeting.wav')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
